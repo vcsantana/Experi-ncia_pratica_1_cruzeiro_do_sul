@@ -1,0 +1,6 @@
+# Placeholder para imagem da ONG
+# Este arquivo representa a imagem "ong.jpg" que seria usada na página inicial
+# Em um projeto real, aqui estaria uma imagem real da ONG Esperança Viva
+# Dimensões sugeridas: 600x300 pixels
+# Formato: JPG
+# Descrição: Imagem representativa da ONG, mostrando voluntários em ação ou a sede da organização

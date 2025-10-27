@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Voluntário - Esperança Viva</title>
+    <meta name="description" content="Cadastre-se como voluntário da ONG Esperança Viva e faça parte da transformação social">
+    <meta name="keywords" content="cadastro voluntário, ONG, Esperança Viva, formulário">
+    
+    <!-- Futuristic CSS Styles -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #00d4ff;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00d4ff, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        nav a:hover::before {
+            left: 100%;
+        }
+        
+        nav a:hover {
+            background: rgba(0, 212, 255, 0.2);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+        }
+        
+        nav a.active {
+            background: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+        }
+        
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            background: radial-gradient(circle at center, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00d4ff, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(0, 212, 255, 0.5); }
+            to { text-shadow: 0 0 30px rgba(0, 212, 255, 0.8), 0 0 40px rgba(255, 107, 107, 0.3); }
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 3rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #ff6b6b, #4ecdc4);
+        }
+        
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #00d4ff;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+        
+        /* Fieldset Styles */
+        fieldset {
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        fieldset:hover {
+            border-color: rgba(0, 212, 255, 0.6);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+        
+        legend {
+            color: #4ecdc4;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 0 1rem;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+        }
+        
+        /* Form Group Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Input Validation Styles */
+        .form-group input:valid {
+            border-color: rgba(76, 205, 196, 0.6);
+        }
+        
+        .form-group input:invalid:not(:placeholder-shown) {
+            border-color: rgba(255, 107, 107, 0.6);
+        }
+        
+        /* Two Column Layout */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        /* Required Field Indicator */
+        .required {
+            color: #ff6b6b;
+        }
+        
+        /* Help Text */
+        .help-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.5rem;
+        }
+        
+        /* Submit Button */
+        .submit-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(45deg, #00d4ff, #4ecdc4);
+            color: #000;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Checkbox Styles */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+        
+        .checkbox-group label {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+        
+        /* Image Styles */
+        .image-container {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-container img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+            border-top: 2px solid #00d4ff;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            color: #ffffff;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: #00d4ff;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .form-container {
+                padding: 2rem 1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            fieldset {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">Esperança Viva</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="projetos.html">Projetos</a></li>
+                    <li><a href="cadastro.html" class="active">Cadastro</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Cadastro de Voluntário</h1>
+                <p>Faça parte da transformação social e ajude a construir um mundo melhor</p>
+                <div class="image-container">
+                    <img src="imagens/cadastro.jpg" alt="Cadastro de voluntários - ONG Esperança Viva" width="500" height="300">
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section class="form-container">
+            <div class="container">
+                <h2>Formulário de Cadastro</h2>
+                
+                <form action="#" method="post" novalidate>
+                    <!-- Personal Information Fieldset -->
+                    <fieldset>
+                        <legend>📋 Informações Pessoais</legend>
+                        
+                        <div class="form-group">
+                            <label for="nome">Nome Completo <span class="required">*</span></label>
+                            <input type="text" id="nome" name="nome" required 
+                                   placeholder="Digite seu nome completo"
+                                   minlength="3" maxlength="100"
+                                   pattern="[A-Za-zÀ-ÿ\s]+">
+                            <div class="help-text">Mínimo 3 caracteres, apenas letras e espaços</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">E-mail <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required 
+                                   placeholder="seu@email.com"
+                                   maxlength="100">
+                            <div class="help-text">Digite um e-mail válido para contato</div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cpf">CPF <span class="required">*</span></label>
+                                <input type="text" id="cpf" name="cpf" required 
+                                       placeholder="000.000.000-00"
+                                       pattern="[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}"
+                                       maxlength="14">
+                                <div class="help-text">Formato: 000.000.000-00</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="telefone">Telefone <span class="required">*</span></label>
+                                <input type="tel" id="telefone" name="telefone" required 
+                                       placeholder="(11) 99999-9999"
+                                       pattern="\([0-9]{2}\)\s[0-9]{4,5}-[0-9]{4}"
+                                       maxlength="15">
+                                <div class="help-text">Formato: (11) 99999-9999</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="nascimento">Data de Nascimento <span class="required">*</span></label>
+                            <input type="date" id="nascimento" name="nascimento" required 
+                                   max="2010-01-01" min="1920-01-01">
+                            <div class="help-text">Você deve ter pelo menos 14 anos para ser voluntário</div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Address Information Fieldset -->
+                    <fieldset>
+                        <legend>🏠 Informações de Endereço</legend>
+                        
+                        <div class="form-group">
+                            <label for="endereco">Endereço Completo <span class="required">*</span></label>
+                            <input type="text" id="endereco" name="endereco" required 
+                                   placeholder="Rua, número, bairro"
+                                   minlength="10" maxlength="200">
+                            <div class="help-text">Inclua rua, número e bairro</div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cep">CEP <span class="required">*</span></label>
+                                <input type="text" id="cep" name="cep" required 
+                                       placeholder="00000-000"
+                                       pattern="[0-9]{5}-[0-9]{3}"
+                                       maxlength="9">
+                                <div class="help-text">Formato: 00000-000</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cidade">Cidade <span class="required">*</span></label>
+                                <input type="text" id="cidade" name="cidade" required 
+                                       placeholder="Nome da sua cidade"
+                                       minlength="2" maxlength="100"
+                                       pattern="[A-Za-zÀ-ÿ\s]+">
+                                <div class="help-text">Apenas letras e espaços</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="estado">Estado <span class="required">*</span></label>
+                            <select id="estado" name="estado" required>
+                                <option value="">Selecione seu estado</option>
+                                <option value="AC">Acre</option>
+                                <option value="AL">Alagoas</option>
+                                <option value="AP">Amapá</option>
+                                <option value="AM">Amazonas</option>
+                                <option value="BA">Bahia</option>
+                                <option value="CE">Ceará</option>
+                                <option value="DF">Distrito Federal</option>
+                                <option value="ES">Espírito Santo</option>
+                                <option value="GO">Goiás</option>
+                                <option value="MA">Maranhão</option>
+                                <option value="MT">Mato Grosso</option>
+                                <option value="MS">Mato Grosso do Sul</option>
+                                <option value="MG">Minas Gerais</option>
+                                <option value="PA">Pará</option>
+                                <option value="PB">Paraíba</option>
+                                <option value="PR">Paraná</option>
+                                <option value="PE">Pernambuco</option>
+                                <option value="PI">Piauí</option>
+                                <option value="RJ">Rio de Janeiro</option>
+                                <option value="RN">Rio Grande do Norte</option>
+                                <option value="RS">Rio Grande do Sul</option>
+                                <option value="RO">Rondônia</option>
+                                <option value="RR">Roraima</option>
+                                <option value="SC">Santa Catarina</option>
+                                <option value="SP">São Paulo</option>
+                                <option value="SE">Sergipe</option>
+                                <option value="TO">Tocantins</option>
+                            </select>
+                        </div>
+                    </fieldset>
+
+                    <!-- Additional Information Fieldset -->
+                    <fieldset>
+                        <legend>ℹ️ Informações Adicionais</legend>
+                        
+                        <div class="form-group">
+                            <label for="experiencia">Experiência em Voluntariado</label>
+                            <select id="experiencia" name="experiencia">
+                                <option value="">Selecione uma opção</option>
+                                <option value="nenhuma">Nenhuma experiência</option>
+                                <option value="pouca">Pouca experiência (menos de 1 ano)</option>
+                                <option value="moderada">Experiência moderada (1-3 anos)</option>
+                                <option value="muita">Muita experiência (mais de 3 anos)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="areas-interesse">Áreas de Interesse</label>
+                            <select id="areas-interesse" name="areas-interesse">
+                                <option value="">Selecione uma área</option>
+                                <option value="educacao">Educação</option>
+                                <option value="saude">Saúde</option>
+                                <option value="alimentacao">Alimentação</option>
+                                <option value="criancas">Cuidado com Crianças</option>
+                                <option value="idosos">Cuidado com Idosos</option>
+                                <option value="administrativo">Administrativo</option>
+                                <option value="eventos">Organização de Eventos</option>
+                                <option value="outros">Outros</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="disponibilidade">Disponibilidade de Horários</label>
+                            <select id="disponibilidade" name="disponibilidade">
+                                <option value="">Selecione sua disponibilidade</option>
+                                <option value="manha">Manhã (8h às 12h)</option>
+                                <option value="tarde">Tarde (13h às 17h)</option>
+                                <option value="noite">Noite (18h às 22h)</option>
+                                <option value="finais-semana">Finais de semana</option>
+                                <option value="flexivel">Horário flexível</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="observacoes">Observações Adicionais</label>
+                            <textarea id="observacoes" name="observacoes" 
+                                      placeholder="Conte-nos mais sobre você, suas habilidades ou motivações para ser voluntário..."
+                                      maxlength="500" rows="4"></textarea>
+                            <div class="help-text">Máximo 500 caracteres</div>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="aceite-termos" name="aceite-termos" required>
+                            <label for="aceite-termos">
+                                Aceito os termos de uso e política de privacidade <span class="required">*</span>
+                            </label>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="aceite-comunicacoes" name="aceite-comunicacoes">
+                            <label for="aceite-comunicacoes">
+                                Autorizo receber comunicações sobre projetos e atividades da ONG
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Submit Button -->
+                    <div class="submit-container">
+                        <button type="submit" class="submit-btn">
+                            🚀 Enviar Cadastro
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Esperança Viva</h3>
+                    <p>Transformando vidas através da solidariedade e do amor ao próximo.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p>📞 (11) 9999-8888<br>
+                    📧 contato@esperancaviva.org.br<br>
+                    📍 Rua da Solidariedade, 123 - Centro/SP</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Redes Sociais</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="LinkedIn">💼</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Esperança Viva. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Form Enhancements -->
+    <script>
+        // CPF Mask
+        document.getElementById('cpf').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            value = value.replace(/(\d{3})(\d)/, '$1.$2');
+            value = value.replace(/(\d{3})(\d)/, '$1.$2');
+            value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            e.target.value = value;
+        });
+
+        // Phone Mask
+        document.getElementById('telefone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            value = value.replace(/(\d{2})(\d)/, '($1) $2');
+            value = value.replace(/(\d{4,5})(\d{4})$/, '$1-$2');
+            e.target.value = value;
+        });
+
+        // CEP Mask
+        document.getElementById('cep').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            value = value.replace(/(\d{5})(\d)/, '$1-$2');
+            e.target.value = value;
+        });
+
+        // Form Validation Enhancement
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const requiredFields = document.querySelectorAll('input[required], select[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#ff6b6b';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = 'rgba(76, 205, 196, 0.6)';
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+                alert('Por favor, preencha todos os campos obrigatórios.');
+            }
+        });
+    </script>
+</body>
+</html>

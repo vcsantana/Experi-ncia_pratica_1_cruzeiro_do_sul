@@ -1,0 +1,6 @@
+# Placeholder para imagem de cadastro
+# Este arquivo representa a imagem "cadastro.jpg" que seria usada na página de cadastro
+# Em um projeto real, aqui estaria uma imagem real relacionada ao processo de cadastro
+# Dimensões sugeridas: 500x300 pixels
+# Formato: JPG
+# Descrição: Imagem mostrando pessoas preenchendo formulários ou processo de cadastro

@@ -1,0 +1,6 @@
+# Placeholder para imagem de voluntários
+# Este arquivo representa a imagem "voluntarios.jpg" que seria usada na página de projetos
+# Em um projeto real, aqui estaria uma imagem real de voluntários da ONG
+# Dimensões sugeridas: 500x300 pixels
+# Formato: JPG
+# Descrição: Imagem mostrando voluntários trabalhando juntos em atividades sociais

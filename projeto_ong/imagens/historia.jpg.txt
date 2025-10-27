@@ -1,0 +1,6 @@
+# Placeholder para imagem de história
+# Este arquivo representa a imagem "historia.jpg" que seria usada na página inicial
+# Em um projeto real, aqui estaria uma imagem real da história da ONG
+# Dimensões sugeridas: 500x300 pixels
+# Formato: JPG
+# Descrição: Imagem mostrando a evolução da ONG ao longo dos anos ou fundadores

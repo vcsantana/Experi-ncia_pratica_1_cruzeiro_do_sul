@@ -1,0 +1,6 @@
+# Placeholder para imagem de projetos
+# Este arquivo representa a imagem "projetos.jpg" que seria usada na página de projetos
+# Em um projeto real, aqui estaria uma imagem real dos projetos sociais da ONG
+# Dimensões sugeridas: 600x300 pixels
+# Formato: JPG
+# Descrição: Imagem mostrando diferentes projetos sociais em ação (educação, saúde, alimentação)
